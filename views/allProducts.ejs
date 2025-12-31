@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .navigation {
+            margin-bottom: 30px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: #5a67d8;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .product-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 1.1em;
+            color: #38a169;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-category {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+        
+        .no-products h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .create-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #38a169;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+
+        .create-btn:hover {
+            background: #2f855a;
+        }
+
+        /* Custom button styling for action buttons */
+        .action-buttons {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(237, 137, 54, 0.3);
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(237, 137, 54, 0.4);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(245, 101, 101, 0.3);
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(245, 101, 101, 0.4);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛍️ My Products</h1>
+            <p>Manage your product inventory</p>
+        </div>
+        
+        <div class="content">
+            <div class="navigation">
+                <div class="nav-links">
+                    <a href="/" class="nav-link">📊 Dashboard</a>
+                    <a href="/categories" class="nav-link">📁 Categories</a>
+                    <a href="/addcategory" class="nav-link">➕ Add Category</a>
+                    <a href="/addProduct" class="nav-link">➕ Add Product</a>
+                    <a href="/logout" class="nav-link">🚪 Logout</a>
+                </div>
+            </div>
+            
+
+            <% if (products && products.length > 0) { %>
+                <div class="products-grid">
+                    <% products.forEach(product => { %>
+                        <div class="product-card">
+                            <% if (product.image) { %>
+                                <div class="product-image mb-3">
+                                    <img src="<%= product.image.replace('uploads/', '/uploads/') %>" alt="<%= product.title %>" style="max-width: 100%; height: 200px; object-fit: cover; border-radius: 5px;">
+                                </div>
+                            <% } %>
+                            <div class="product-title"><%= product.title %></div>
+                            <div class="product-price">$<%= product.price %></div>
+                            <% if (product.category) { %>
+                                <div class="product-category">
+                                    📂 <%= product.category.name %>
+                                </div>
+                            <% } else { %>
+                                <div class="product-category">
+                                    📂 Uncategorized
+                                </div>
+                            <% } %>
+                            
+
+                            <!-- Action Buttons -->
+                            <div class="action-buttons">
+                                <a href="/editproduct/<%= product._id %>" class="btn-edit">
+                                    ✏️ Edit
+                                </a>
+                                <form action="/deleteproduct/<%= product._id %>" method="POST" style="display:inline-block;">
+                                    <button class="btn-delete" onclick="return confirm('Delete this product?')">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="no-products">
+                    <h3>No products found</h3>
+                    <p>Start by adding your first product to your inventory.</p>
+                    <a href="/addProduct" class="create-btn">➕ Add Your First Product</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
